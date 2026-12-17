@@ -92,55 +92,7 @@ body {
 		</style>
 		<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
 <link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
-<style>
-#touch-ui{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:flex-end;padding:10px;z-index:10;pointer-events:none;font-family:sans-serif}
-#touch-ui .group{display:flex;gap:8px;pointer-events:auto}
-#touch-ui .pad{display:grid;grid-template-columns:52px 52px 52px;grid-template-rows:52px 52px;gap:6px}
-#touch-ui button{background:rgba(30,30,30,.55);color:#fff;border:1px solid rgba(255,255,255,.6);border-radius:12px;font-size:15px;min-width:52px;min-height:52px;touch-action:none;-webkit-user-select:none;user-select:none}
-#touch-ui button:active{background:rgba(80,140,255,.7)}
-#mode-ui{position:fixed;top:34px;right:8px;display:flex;gap:6px;z-index:10}
-#mode-ui button{background:rgba(30,30,30,.55);color:#fff;border:1px solid rgba(255,255,255,.6);border-radius:10px;font-size:13px;padding:8px 10px;touch-action:none}
-</style>
-<script>
-(function(){
-function key(type,code,k){var c=document.querySelector('canvas');if(!c)return;c.focus();c.dispatchEvent(new KeyboardEvent(type,{key:k,code:code,bubbles:true}));}
-function tap(code,k){key('keydown',code,k);setTimeout(function(){key('keyup',code,k);},80);}
-function btn(label,code,k,hold){
- var b=document.createElement('button');b.textContent=label;
- if(hold){
-  b.addEventListener('touchstart',function(e){e.preventDefault();key('keydown',code,k);},{passive:false});
-  b.addEventListener('touchend',function(e){e.preventDefault();key('keyup',code,k);},{passive:false});
-  b.addEventListener('mousedown',function(){key('keydown',code,k);});
-  b.addEventListener('mouseup',function(){key('keyup',code,k);});
- }else{
-  b.addEventListener('click',function(){tap(code,k);});
- }
- return b;
-}
-document.addEventListener('DOMContentLoaded',function(){
- var mode=document.createElement('div');mode.id='mode-ui';
- mode.appendChild(btn('AI対AI','F2','F2',false));
- mode.appendChild(btn('人間vsAI','F1','F1',false));
- mode.appendChild(btn('リセット','KeyR','r',false));
- document.body.appendChild(mode);
- var ui=document.createElement('div');ui.id='touch-ui';
- var pad=document.createElement('div');pad.className='pad';
- var empty=document.createElement('span');
- pad.appendChild(empty);pad.appendChild(btn('▲','KeyW','w',true));pad.appendChild(document.createElement('span'));
- pad.appendChild(btn('◀','KeyA','a',true));pad.appendChild(btn('▼','KeyS','s',true));pad.appendChild(btn('▶','KeyD','d',true));
- var fire=document.createElement('div');fire.className='group';
- fire.appendChild(btn('副砲','KeyE','e',true));
- fire.appendChild(btn('主砲','KeyQ','q',true));
- ui.appendChild(pad);ui.appendChild(fire);
- document.body.appendChild(ui);
- var tries=0;
- var timer=setInterval(function(){
-  tries++;
-  if(!document.getElementById('status')||tries>40){clearInterval(timer);tap('F2','F2');}
- },500);
-});
-})();
-</script>
+
 	</head>
 	<body>
 		<canvas id="canvas">
@@ -159,7 +111,7 @@ document.addEventListener('DOMContentLoaded',function(){
 
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":115780,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":241588,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
